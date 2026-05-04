@@ -1,0 +1,8 @@
+{
+  "passes": [
+    { "fragment": "pass-0-mask.glsl", "filter": "nearest",
+      "params": { "u_mask_strength": 0.78 } },
+    { "fragment": "pass-1-gamma.glsl", "filter": "linear",
+      "params": { "u_gamma": 1.10, "u_brightness": 1.05 } }
+  ]
+}

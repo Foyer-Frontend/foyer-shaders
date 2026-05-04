@@ -1,0 +1,70 @@
+name: Build shader presets
+
+# Zips every directory under presets/ into a single .zip per preset
+# and assembles a manifest.json with sha256 / size / url for each.
+# foyer reads that manifest from
+# .../foyer-shaders/releases/latest/download/manifest.json — same
+# discovery flow as foyer-cores.
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pack each preset
+        run: |
+          mkdir -p out
+          for dir in presets/*/; do
+            name=$(basename "$dir")
+            ( cd "$dir" && zip -r "../../out/$name.zip" . -x ".*" )
+          done
+          ( cd out && sha256sum *.zip > sha256sums.txt )
+
+      - name: Generate manifest
+        run: |
+          # Per-preset version = first 7 chars of the zip's sha256.
+          # Stable across releases when the preset's content is
+          # byte-identical (same model as foyer-cores).
+          release_tag="${GITHUB_REF_NAME#v}"
+          {
+            echo '{'
+            echo "  \"version\": \"${release_tag}\","
+            echo '  "presets": ['
+            first=1
+            for zip in $(ls out/*.zip | sort); do
+              name=$(basename "$zip" .zip)
+              size=$(stat -c%s "$zip")
+              sum=$(sha256sum "$zip" | cut -d' ' -f1)
+              preset_version=$(echo "$sum" | cut -c1-7)
+              url="https://github.com/${{ github.repository }}/releases/download/${GITHUB_REF_NAME}/$(basename $zip)"
+              [ $first -eq 0 ] && echo ','
+              first=0
+              printf '    { "name": "%s", "version": "%s", "zip": "%s", "size": %d, "sha256": "%s", "url": "%s" }' \
+                "$name" "$preset_version" "$(basename $zip)" "$size" "$sum" "$url"
+            done
+            echo
+            echo '  ]'
+            echo '}'
+          } > out/manifest.json
+          cat out/manifest.json
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/*.zip
+            out/manifest.json
+            out/sha256sums.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true

@@ -1,0 +1,6 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "nearest",
+      "params": { "u_intensity": 0.7 } }
+  ]
+}

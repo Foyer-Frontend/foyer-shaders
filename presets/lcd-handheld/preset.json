@@ -1,0 +1,6 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "nearest",
+      "params": { "u_grid": 0.7, "u_tint": 0.05 } }
+  ]
+}

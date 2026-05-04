@@ -1,0 +1,12 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "linear",
+      "params": {
+        "u_warp_x":  0.031,
+        "u_warp_y":  0.041,
+        "u_mask":    0.30,
+        "u_scan":    0.35,
+        "u_brightness": 1.05
+      } }
+  ]
+}

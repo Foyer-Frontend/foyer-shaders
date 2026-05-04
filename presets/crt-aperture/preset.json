@@ -1,0 +1,6 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "linear",
+      "params": { "u_mask_strength": 0.85, "u_scan_strength": 0.40 } }
+  ]
+}

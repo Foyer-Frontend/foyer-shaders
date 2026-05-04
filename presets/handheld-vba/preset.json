@@ -1,0 +1,5 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "linear" }
+  ]
+}

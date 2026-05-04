@@ -1,0 +1,6 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "linear",
+      "params": { "u_artifact": 0.6, "u_fringe": 0.3 } }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "passes": [
+    { "fragment": "pass-0.glsl", "filter": "linear",
+      "params": { "u_lum": 1.05, "u_gamma": 1.0 } }
+  ]
+}

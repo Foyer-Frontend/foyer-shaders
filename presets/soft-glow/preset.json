@@ -1,0 +1,8 @@
+{
+  "passes": [
+    { "fragment": "pass-0-blur-h.glsl", "filter": "linear" },
+    { "fragment": "pass-1-blur-v.glsl", "filter": "linear" },
+    { "fragment": "pass-2-combine.glsl", "filter": "linear",
+      "params": { "u_glow": 0.30 } }
+  ]
+}
